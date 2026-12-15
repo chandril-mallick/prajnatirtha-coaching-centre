@@ -14,20 +14,20 @@ const NAV = [
   ["Contact", "#contact"],
 ] as const;
 
-/* Real institute logo, extracted from the supplied artwork with the navy
-   background cleared to transparent — floats directly on dark surfaces,
-   never on a white card. Horizontal lockup for header/mobile, stacked
-   mark + text for onboarding/footer. */
+/* Real institute logo (navy/gold shield, Estd. 2018), extracted from the
+   supplied artwork with the black background cleared to transparent —
+   floats directly on dark surfaces, never on a white card. Horizontal
+   lockup for header/mobile, stacked shield for onboarding/footer. */
 function Logo({ variant = "horizontal" }: { variant?: "horizontal" | "stacked" }) {
   return (
     <a href="#home" className="inline-flex shrink-0 items-center" aria-label="Prajnatirtha Coaching Centre home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo-light.svg?v=20261215-5"
+        src={variant === "stacked" ? "/prajnatirtha-logo.png?v=20261215-6" : "/prajnatirtha-logo-horizontal.png?v=20261215-6"}
         alt="Prajnatirtha Coaching Centre"
-        width={640}
-        height={180}
-        loading="eager" className={`brand-logo w-auto ${variant === "stacked" ? "h-24 max-w-[320px]" : "h-14 max-w-[300px]"}`}
+        width={variant === "stacked" ? 756 : 1082}
+        height={variant === "stacked" ? 864 : 360}
+        loading="eager" className={`brand-logo w-auto ${variant === "stacked" ? "h-28 max-w-[320px]" : "h-14 max-w-[300px]"}`}
       />
     </a>
   );
@@ -44,7 +44,7 @@ function MobileFloatingLogo({ visible }: { visible: boolean }) {
     >
       {/* Transparent logo floating directly on the hero — no card behind it */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img decoding="async" src="/logo-light.svg?v=20261215-5" alt="Prajnatirtha Coaching Centre" width={640} height={180} className="brand-logo floating-logo h-11 w-auto max-w-[76vw]" loading="eager" />
+      <img decoding="async" src="/prajnatirtha-logo-horizontal.png?v=20261215-6" alt="Prajnatirtha Coaching Centre" width={1082} height={360} className="brand-logo floating-logo h-12 w-auto max-w-[76vw]" loading="eager" />
     </a>
   );
 }
@@ -158,7 +158,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
         <div key={step} className="fade-up w-full text-center">
           <div className="mx-auto mb-6 w-fit">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/logo-light.svg?v=20261215-5" alt="Prajnatirtha Coaching Centre" width={640} height={180} className="brand-logo floating-logo mx-auto h-28 w-auto max-w-[86vw] sm:h-36" loading="eager" />
+            <img decoding="async" src="/prajnatirtha-logo.png?v=20261215-6" alt="Prajnatirtha Coaching Centre" width={756} height={864} className="brand-logo floating-logo mx-auto h-36 w-auto max-w-[86vw] sm:h-44" loading="eager" />
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-amberx">{s.kicker}</p>
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{s.title}</h1>
