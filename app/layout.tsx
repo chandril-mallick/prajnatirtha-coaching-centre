@@ -1,3 +1,37 @@
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-export const metadata={title:"Prajnatirtha Coaching Centre | Class 5–12 Madhyamgram",description:"Class 5–12 all boards, Physics Chemistry Biology, spoken English, public speaking and interview preparation in Madhyamgram.",icons:{icon:"/logo.svg",apple:"/logo.svg"}};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+import ImageReload from "@/components/ImageReload";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://prajnatirtha-coaching-centre.vercel.app"),
+  title: "Prajnatirtha Coaching Centre | Classes 5–12, All Boards — Madhyamgram",
+  description:
+    "Prajnatirtha Coaching Centre, Madhyamgram — Classes 5–12, all boards, all subjects by specialised teachers with 10+ years experience. Physics, Chemistry, Biology, spoken English, public speaking and interview preparation. Rated 5.0 on Google (53 reviews).",
+  icons: { icon: "/logo.svg", apple: "/logo.svg" },
+  openGraph: {
+    title: "Prajnatirtha Coaching Centre — Learn Strong. Score Higher.",
+    description:
+      "Classes 5–12, all boards, specialised teachers, spoken English and board preparation in Madhyamgram. Estd. 2018.",
+    type: "website",
+    images: ["/logo.svg"],
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0B1F4A",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preload" as="image" href="/images/hero.jpg" fetchPriority="high" />
+        <link rel="preload" as="image" href="/logo-light.svg" fetchPriority="high" />
+      </head>
+      <body><ImageReload />{children}</body>
+    </html>
+  );
+}

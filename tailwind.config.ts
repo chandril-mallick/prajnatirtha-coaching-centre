@@ -6,20 +6,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cobalt: "#1D4ED8", // Quantum Cobalt
-        obsidian: "#0F172A", // Obsidian Slate
-        amberx: "#F59E0B", // Kinetic Amber
+        cobalt: "#14337F", // Prajnatirtha navy
+        obsidian: "#0B1F4A", // Prajnatirtha navy
+        amberx: "#C9A227", // Prajnatirtha gold
         tealx: "#0D9488", // Vector Teal
         chalk: "#F8FAFC",
         border: "#E2E8F0",
         graphite: "#475569",
         // semantic aliases (legacy class names, brand values)
-        navy: "#0F172A",
-        navy2: "#0F172A",
-        cyanx: "#1D4ED8",
+        navy: "#0B1F4A",
+        navy2: "#0B1F4A",
+        cyanx: "#14337F",
         cyansoft: "#F8FAFC",
         mist: "#F8FAFC",
-        ink: "#0F172A",
+        ink: "#0B1F4A",
         muted: "#475569",
       },
       fontFamily: {
