@@ -23,7 +23,7 @@ function Logo({ variant = "horizontal" }: { variant?: "horizontal" | "stacked" }
     <a href="#home" className="inline-flex shrink-0 items-center" aria-label="Prajnatirtha Coaching Centre home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo-light.svg"
+        src="/logo-light.svg?v=20261215-5"
         alt="Prajnatirtha Coaching Centre"
         width={640}
         height={180}
@@ -44,7 +44,7 @@ function MobileFloatingLogo({ visible }: { visible: boolean }) {
     >
       {/* Transparent logo floating directly on the hero — no card behind it */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img decoding="async" src="/logo-light.svg" alt="Prajnatirtha Coaching Centre" width={640} height={180} className="brand-logo floating-logo h-11 w-auto max-w-[76vw]" loading="eager" />
+      <img decoding="async" src="/logo-light.svg?v=20261215-5" alt="Prajnatirtha Coaching Centre" width={640} height={180} className="brand-logo floating-logo h-11 w-auto max-w-[76vw]" loading="eager" />
     </a>
   );
 }
@@ -158,7 +158,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
         <div key={step} className="fade-up w-full text-center">
           <div className="mx-auto mb-6 w-fit">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/logo-light.svg" alt="Prajnatirtha Coaching Centre" width={640} height={180} className="brand-logo floating-logo mx-auto h-28 w-auto max-w-[86vw] sm:h-36" loading="eager" />
+            <img decoding="async" src="/logo-light.svg?v=20261215-5" alt="Prajnatirtha Coaching Centre" width={640} height={180} className="brand-logo floating-logo mx-auto h-28 w-auto max-w-[86vw] sm:h-36" loading="eager" />
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-amberx">{s.kicker}</p>
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{s.title}</h1>
@@ -282,7 +282,7 @@ export default function Site() {
       </header>
 
       {/* HERO */}
-      <section data-section="1-hero-highlights" id="home" className="relative overflow-hidden bg-navy text-white">
+      <section data-section="1-hero-highlights" id="home" className="relative overflow-hidden border-b-4 border-amberx bg-navy text-white">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {["Mathematics", "Science", "English", "Biology", "All Boards"].map((f, i) => (
             <span
@@ -322,12 +322,12 @@ export default function Site() {
             <p className="mt-4 text-sm font-semibold text-cyansoft">Classes 5–12 · All subjects · All boards · Physics · Chemistry · Biology · Spoken English</p>
           </div>
           <div className="relative">
-            <figure className="relative overflow-hidden rounded-[2rem] ring-1 ring-white/15 shadow-2xl">
+            <figure className="relative overflow-hidden rounded-[1.75rem] bg-cobalt ring-2 ring-amberx/70 shadow-2xl">
               <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 53 reviews</span></span>
               <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">All Boards · Estd. 2018</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/hero.jpg" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full object-cover" loading="eager" fetchPriority="high" />
-              <figcaption className="bg-white/5 px-5 py-3 text-xs font-semibold text-cyansoft">Concept-first classroom learning at Prajnatirtha, Madhyamgram</figcaption>
+              <img decoding="async" src="/images/hero.jpg?v=20261215-5" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-cobalt object-cover object-center" loading="eager" fetchPriority="high" />
+              <figcaption className="bg-navy px-5 py-3 text-xs font-semibold text-cyansoft">Concept-first classroom learning at Prajnatirtha, Madhyamgram</figcaption>
             </figure>
           </div>
         </div>
@@ -347,7 +347,7 @@ export default function Site() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <figure className="overflow-hidden rounded-3xl shadow-xl shadow-navy/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/about-students.jpg" alt="Students studying together at Prajnatirtha Coaching Centre" className="h-full w-full object-cover" loading="lazy" />
+            <img decoding="async" src="/images/about-students.jpg?v=20261215-5" alt="Students studying together at Prajnatirtha Coaching Centre" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
             <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">
               Students learning through concepts, practice and doubt-solving. More classroom photographs are shown in the gallery below.
             </figcaption>
@@ -381,7 +381,7 @@ export default function Site() {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <figure className="aesthetic-side relative min-h-[300px] overflow-hidden sm:min-h-[380px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/teacher.jpg" alt="Teacher explaining at the whiteboard at Prajnatirtha Coaching Centre" className="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
+            <img decoding="async" src="/images/teacher.jpg?v=20261215-5" alt="Teacher explaining at the whiteboard at Prajnatirtha Coaching Centre" className="absolute inset-0 h-full w-full bg-mist object-cover object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Teacher</p>
@@ -426,7 +426,7 @@ export default function Site() {
       </section>
 
       {/* COURSES */}
-      <section data-section="4-courses" id="courses" className="bg-white py-20 lg:py-28">
+      <section data-section="4-courses" id="courses" className="bg-white py-12 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="eyebrow mx-auto flex w-fit bg-cyanx/10 text-cyanx">Courses & Programmes</p>
           <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy sm:text-4xl">
@@ -455,7 +455,7 @@ export default function Site() {
           <p className="mt-6 text-center text-xs font-bold uppercase tracking-widest text-muted lg:hidden">Swipe to explore courses →</p>
           <div ref={coursesRailRef} className="rail tilt-scene -mx-4 mt-4 px-4 sm:-mx-6 sm:px-6" aria-label="Courses carousel">
             {visibleCourses.map((c) => (
-              <article key={c.id} className="fade-up tilt-card clean-card flex w-[min(82vw,340px)] flex-col p-5 sm:w-[360px]">
+              <article key={c.id} className="fade-up clean-card flex w-[min(78vw,300px)] flex-col p-4 sm:w-[310px]">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full px-3 py-1 text-xs font-extrabold text-navy" style={{ background: c.accent, color: c.accent === "#C9A227" ? "#0B1F4A" : "#FFFFFF" }}>
                     {c.category}
@@ -463,21 +463,21 @@ export default function Site() {
                   <span className="text-xs font-bold uppercase tracking-wider text-muted">{c.klass}</span>
                 </div>
                 <h3 className="mt-4 font-display text-xl font-extrabold leading-snug text-navy">{c.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
-                <ul className="mt-4 space-y-1.5 text-sm font-semibold text-ink">
-                  {c.outcomes.slice(0,2).map((o) => (
+                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
+                <ul className="mt-3 space-y-1 text-sm font-semibold text-ink">
+                  {c.outcomes.slice(0,1).map((o) => (
                     <li key={o}>✓ {o}</li>
                   ))}
                 </ul>
                 <p className="mt-3 text-xs font-bold text-tealx">{c.level}</p>
                 <p className="mt-1 text-sm font-extrabold text-navy">₹{c.fee.toLocaleString("en-IN")}<span className="text-xs font-bold text-muted">/month indicative · final fee by centre</span></p>
-                <div className="mt-5 flex gap-2">
-                  <button onClick={() => setSelected(c)} className="min-h-[46px] flex-1 rounded-full font-display text-sm font-extrabold text-navy ring-2 ring-navy transition hover:bg-navy hover:text-white">
+                <div className="mt-4 flex gap-2">
+                  <button onClick={() => setSelected(c)} className="min-h-[42px] flex-1 rounded-full font-display text-sm font-extrabold text-navy ring-2 ring-navy transition hover:bg-navy hover:text-white">
                     View Details
                   </button>
                   <a
                     href={`/checkout?course=${c.id}`}
-                    className="grid min-h-[46px] flex-1 place-items-center rounded-full bg-amberx font-display text-sm font-extrabold text-navy transition hover:brightness-110"
+                    className="grid min-h-[42px] flex-1 place-items-center rounded-full bg-amberx font-display text-sm font-extrabold text-navy transition hover:brightness-110"
                   >
                     Enroll Now
                   </a>
@@ -547,14 +547,14 @@ export default function Site() {
         </div>
         <div ref={diagramsRailRef} className="no-scrollbar snap-rail mx-auto mt-10 flex max-w-7xl gap-4 overflow-x-auto px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-4 lg:overflow-visible" aria-label="Subjects carousel">
           {[
-            ["/images/diagram-maths.svg", "Mathematics", "Practice daily, score higher"],
-            ["/images/diagram-science.svg", "Science", "Observe, experiment, conclude"],
-            ["/images/diagram-english.svg", "English", "Read, speak and write with confidence"],
-            ["/images/diagram-biology.svg", "Biology", "Diagrams and concepts, cell by cell"],
+            ["/images/diagram-maths.svg?v=20261215-5", "Mathematics", "Practice daily, score higher"],
+            ["/images/diagram-science.svg?v=20261215-5", "Science", "Observe, experiment, conclude"],
+            ["/images/diagram-english.svg?v=20261215-5", "English", "Read, speak and write with confidence"],
+            ["/images/diagram-biology.svg?v=20261215-5", "Biology", "Diagrams and concepts, cell by cell"],
           ].map(([src, title, text]) => (
             <figure key={src} className="card-lift w-[min(82vw,340px)] shrink-0 overflow-hidden rounded-[1.75rem] bg-navy shadow-lg sm:w-[46vw] lg:w-auto lg:max-w-none">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src={src} alt={`${title} subject diagram`} loading="lazy" className="aspect-[10/7] w-full object-cover" />
+              <img decoding="async" src={src} alt={`${title} subject diagram`} loading="eager" className="aspect-[10/7] w-full object-cover" />
               <figcaption className="p-5"><span className="block font-display font-extrabold text-white">{title}</span><span className="mt-1 block text-sm text-cyansoft">{text}</span></figcaption>
             </figure>
           ))}
@@ -563,7 +563,7 @@ export default function Site() {
       </section>
 
       {/* RESULTS (Section 8) */}
-      <section data-section="8-results" id="results" className="bg-navy py-16 text-white lg:py-24">
+      <section data-section="8-results" id="results" className="bg-navy py-10 text-white lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Results & Success Stories</p>
           <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Student achievements</h2>
@@ -572,13 +572,13 @@ Real student success, powered by concept clarity and consistent practice.
           </p>
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["/images/toppers.jpg", "Our Toppers", "588 · 574 · 562", "Our toppers made us proud — 1st 588, 2nd 574 and 3rd 562, as celebrated by the centre."],
-              ["/images/science.jpg", "Science · Classes 11–12", "Physics · Chemistry · Biology", "Specialised science teaching for Classes 11–12 across all boards."],
-              ["/images/spoken.jpg", "Spoken English", "Speak with confidence", "Spoken English, public speaking and interview preparation for students and adults."],
+              ["/images/toppers.jpg?v=20261215-5", "Our Toppers", "588 · 574 · 562", "Our toppers made us proud — 1st 588, 2nd 574 and 3rd 562, as celebrated by the centre."],
+              ["/images/science.jpg?v=20261215-5", "Science · Classes 11–12", "Physics · Chemistry · Biology", "Specialised science teaching for Classes 11–12 across all boards."],
+              ["/images/spoken.jpg?v=20261215-5", "Spoken English", "Speak with confidence", "Spoken English, public speaking and interview preparation for students and adults."],
             ].map(([src, tag, title, text]) => (
               <article key={src} className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img decoding="async" src={src} alt={title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <img decoding="async" src={src} alt={title} loading="eager" className="aspect-[4/3] w-full object-cover" />
                 <div className="p-5">
                   <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">{tag}</span>
                   <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">{title}</h3>
@@ -618,7 +618,7 @@ Real student success, powered by concept clarity and consistent practice.
           {visibleGallery.map((g, idx) => (
               <button key={g.src} onClick={() => setLightbox(idx)} aria-label={`Open photo: ${g.label}`} className="group relative block aspect-square w-full overflow-hidden rounded-2xl text-left sm:rounded-3xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img decoding="async" src={g.src} alt={g.label} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img decoding="async" src={g.src} alt={g.label} loading="eager" className="absolute inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
                 <span className="absolute inset-x-0 bottom-0 bg-navy/85 px-2.5 py-2 text-[10px] font-bold leading-snug text-white sm:px-4 sm:py-3 sm:text-sm">
                   <span className="line-clamp-2">{g.label}</span>
                   <span className="mt-0.5 hidden font-semibold text-cyansoft sm:block">{g.category}</span>
@@ -707,19 +707,19 @@ Real student success, powered by concept clarity and consistent practice.
 
       {/* ADMISSION + CONTACT (Section 12) */}
       <section data-section="12-admission-contact" id="enroll" className="scroll-mt-20">
-        <div className="bg-navy py-16 text-white lg:py-24">
+        <div className="bg-navy py-10 text-white lg:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Admission Open · Enroll Now</p>
           <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Start your learning journey</h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-cyansoft">
-            Preview enrolment in minutes: read your course details, add student details and try the demo checkout with PhonePe, Google Pay, UPI or card — no real charge, nothing stored. Final admission is confirmed by the centre. Prefer to talk first? Send the enquiry below.
+            Quick admission enquiry in 5 simple steps. Final fee and batch are confirmed by the centre.
           </p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2 text-xs font-bold" aria-label="Admission reassurance">
             {["PhonePe · Google Pay · UPI · Card", "Demo checkout · No real charge", "WhatsApp follow-up ready", "Madhyamgram · Estd. 2018"].map((chip) => (
               <li key={chip} className="rounded-full bg-white/10 px-3.5 py-1.5 text-white ring-1 ring-white/15">{chip}</li>
             ))}
           </ul>
-          <a href={enrollCourse ? `/checkout?course=${enrollCourse.id}` : "/checkout"} className="mx-auto mt-9 grid min-h-[58px] w-full max-w-xl place-items-center rounded-full bg-amberx px-8 text-center font-display text-lg font-extrabold text-navy shadow-xl shadow-amberx/25 transition hover:brightness-110">
+          <a href={enrollCourse ? `/checkout?course=${enrollCourse.id}` : "/checkout"} className="mx-auto mt-6 grid min-h-[52px] w-full max-w-xl place-items-center rounded-full bg-amberx px-8 text-center font-display text-lg font-extrabold text-navy shadow-xl shadow-amberx/25 transition hover:brightness-110">
             Enroll Now · Preview Demo Checkout →
           </a>
           <p className="mt-4 text-center text-sm font-bold text-cyansoft">— or send a quick enquiry first —</p>
@@ -1018,7 +1018,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
   };
 
   const inputCls =
-    "min-h-[52px] w-full rounded-xl border border-border bg-white px-4 font-semibold text-ink outline-none transition placeholder:font-medium placeholder:text-muted/70 focus:border-cyanx focus:ring-2 focus:ring-cyanx/25";
+    "min-h-[46px] w-full rounded-xl border border-border bg-white px-4 font-semibold text-ink outline-none transition placeholder:font-medium placeholder:text-muted/70 focus:border-cyanx focus:ring-2 focus:ring-cyanx/25";
   const labelCls = "mb-1.5 block text-sm font-bold text-navy";
   const helpCls = "mt-1.5 text-xs font-medium leading-relaxed text-muted";
   const stepLabels = ["Course", "Student", "Guardian", "Preferences", "Review"];
@@ -1070,7 +1070,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
   }
 
   return (
-    <div className="scroll-mb-40 rounded-3xl bg-white p-4 pb-6 text-ink ring-1 ring-border sm:p-6">
+    <div className="scroll-mb-40 rounded-2xl bg-white p-4 pb-4 text-ink ring-1 ring-border sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyanx">Admission enquiry</p>
         <p className="shrink-0 rounded-full bg-mist px-3 py-1 text-xs font-extrabold text-navy ring-1 ring-border">Step {step + 1} of 5</p>
@@ -1107,11 +1107,11 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
         <fieldset className="mt-5">
           <legend className="font-display text-xl font-extrabold text-navy">1. Choose a course</legend>
           <p className="mt-1 text-sm text-muted">Tap a course to select it. Batch timing is confirmed by the centre.</p>
-          <div className="mt-3 divide-y divide-border overflow-hidden rounded-2xl ring-1 ring-border">
+          <div className="mt-3 grid max-h-[330px] gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
             {courses.map((c) => (
               <label
                 key={c.id}
-                className={`block cursor-pointer px-4 py-3 transition ${courseId === c.id ? "bg-navy text-white" : "bg-white hover:bg-mist"}`}
+                className={`block cursor-pointer rounded-xl px-3 py-2.5 ring-1 ring-border transition ${courseId === c.id ? "bg-navy text-white" : "bg-white hover:bg-mist"}`}
               >
                 <input type="radio" name="course" value={c.id} checked={courseId === c.id} onChange={() => setCourseId(c.id)} className="sr-only" />
                 <span className="flex items-center justify-between gap-2">
@@ -1130,7 +1130,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
         <div className="mt-5">
           <h3 className="font-display text-xl font-extrabold text-navy">2. Student details</h3>
           <p className="mt-1.5 text-sm text-muted">Only the student name is required in this step. Your details help Sir suggest the right batch.</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div><label className={labelCls} htmlFor="student">Student full name *</label><input id="student" className={inputCls} value={form.student} onChange={set("student")} autoComplete="name" placeholder="e.g. Aarav Sharma" /></div>
             <div>
               <label className={labelCls} htmlFor="klass">Current class</label>
@@ -1147,7 +1147,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
         <div className="mt-5">
           <h3 className="font-display text-xl font-extrabold text-navy">3. Parent / guardian contact details</h3>
           <p className="mt-1.5 text-sm text-muted">A mobile number is required so batch and fee details can be shared.</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div><label className={labelCls} htmlFor="guardian">Parent / guardian name</label><input id="guardian" className={inputCls} value={form.guardian} onChange={set("guardian")} autoComplete="name" placeholder="Optional" /></div>
             <div><label className={labelCls} htmlFor="phone">Mobile number *</label><input id="phone" className={inputCls} value={form.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="10-digit mobile" aria-describedby="phone-help" /><p id="phone-help" className={helpCls}>Used for batch timing, fee and admission updates.</p></div>
             <div><label className={labelCls} htmlFor="email">Email</label><input id="email" className={inputCls} value={form.email} onChange={set("email")} type="email" autoComplete="email" placeholder="Optional" /></div>
@@ -1160,7 +1160,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
         <div className="mt-5">
           <h3 className="font-display text-xl font-extrabold text-navy">4. Preferences or a question</h3>
           <p className="mt-1.5 text-sm text-muted">Tell us the goal and centre — exact batch timing is confirmed after enquiry.</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
               <label className={labelCls} htmlFor="target">Target examination</label>
               <select id="target" className={inputCls} value={form.target} onChange={set("target")}>
@@ -1242,7 +1242,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
         </p>
       )}
 
-      <div className="sticky bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-20 mt-7 flex flex-col-reverse gap-3 rounded-2xl bg-white p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.18)] ring-1 ring-border sm:flex-row lg:static lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0">
+      <div className="sticky bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-20 mt-5 flex flex-col-reverse gap-3 rounded-2xl bg-white p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.18)] ring-1 ring-border sm:flex-row lg:static lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0">
         {step > 0 && (
           <button onClick={() => { setError(""); setStep(step - 1); }} className="min-h-[52px] rounded-full px-6 font-display font-extrabold text-navy ring-2 ring-navy">
             ← Back

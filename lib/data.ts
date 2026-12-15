@@ -76,12 +76,12 @@ export const faqs = [
 ];
 
 export const gallery = [
-  { src:"/images/gallery-classroom.jpg", label:"Inside the classroom", category:"Classroom" },
-  { src:"/images/gallery-students.jpg", label:"Students of Prajnatirtha", category:"Students" },
-  { src:"/images/topic-chemistry.svg", label:"Chemistry — reactions made clear", category:"Subjects" },
-  { src:"/images/topic-history.svg", label:"History & GK — understand the past", category:"Subjects" },
-  { src:"/images/topic-grammar.svg", label:"English grammar & spoken English", category:"Subjects" },
-  { src:"/images/topic-geometry.svg", label:"Geometry — draw it, solve it", category:"Subjects" },
+  { src:"/images/gallery-classroom.jpg?v=20261215-5", label:"Inside the classroom", category:"Classroom" },
+  { src:"/images/gallery-students.jpg?v=20261215-5", label:"Students of Prajnatirtha", category:"Students" },
+  { src:"/images/gallery-maths.jpg?v=20261215-5", label:"Mathematics practice class", category:"Classroom" },
+  { src:"/images/gallery-science-lab.jpg?v=20261215-5", label:"Science practical learning", category:"Subjects" },
+  { src:"/images/gallery-spoken-english.jpg?v=20261215-5", label:"Spoken English discussion", category:"Students" },
+  { src:"/images/gallery-board-revision.jpg?v=20261215-5", label:"Board revision and mock tests", category:"Subjects" },
 ];
 
 export const googleReviews = [

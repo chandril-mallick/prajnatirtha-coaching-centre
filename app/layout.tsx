@@ -7,13 +7,13 @@ export const metadata: Metadata = {
   title: "Prajnatirtha Coaching Centre | Classes 5–12, All Boards — Madhyamgram",
   description:
     "Prajnatirtha Coaching Centre, Madhyamgram — Classes 5–12, all boards, all subjects by specialised teachers with 10+ years experience. Physics, Chemistry, Biology, spoken English, public speaking and interview preparation. Rated 5.0 on Google (53 reviews).",
-  icons: { icon: "/logo.svg", apple: "/logo.svg" },
+  icons: { icon: "/logo.svg?v=20261215-5", apple: "/logo.svg?v=20261215-5" },
   openGraph: {
     title: "Prajnatirtha Coaching Centre — Learn Strong. Score Higher.",
     description:
       "Classes 5–12, all boards, specialised teachers, spoken English and board preparation in Madhyamgram. Estd. 2018.",
     type: "website",
-    images: ["/logo.svg"],
+    images: ["/logo.svg?v=20261215-5"],
   },
 };
 
@@ -28,8 +28,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/images/hero.jpg" fetchPriority="high" />
-        <link rel="preload" as="image" href="/logo-light.svg" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/hero.jpg?v=20261215-5" fetchPriority="high" />
+        <link rel="preload" as="image" href="/logo-light.svg?v=20261215-5" fetchPriority="high" />
       </head>
       <body><ImageReload />{children}</body>
     </html>
