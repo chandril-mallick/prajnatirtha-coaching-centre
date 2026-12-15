@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth;background:#0B1F4A}body{background:#FFFBF2;color:#0B1F4A;overflow-x:clip}
+section{scroll-margin-top:90px}.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.rail>*{scroll-snap-align:start}
+@media(max-width:1023px){footer{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}}
+input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{border-color:#C9A227!important;box-shadow:0 0 0 3px #f3e5b8}
