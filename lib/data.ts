@@ -76,12 +76,11 @@ export const faqs = [
 ];
 
 export const gallery = [
-  { src:"/images/gallery-classroom.jpg?v=20261215-5", label:"Inside the classroom", category:"Classroom" },
-  { src:"/images/gallery-students.jpg?v=20261215-5", label:"Students of Prajnatirtha", category:"Students" },
-  { src:"/images/gallery-maths.jpg?v=20261215-5", label:"Mathematics practice class", category:"Classroom" },
-  { src:"/images/gallery-science-lab.jpg?v=20261215-5", label:"Science practical learning", category:"Subjects" },
-  { src:"/images/gallery-spoken-english.jpg?v=20261215-5", label:"Spoken English discussion", category:"Students" },
-  { src:"/images/gallery-board-revision.jpg?v=20261215-5", label:"Board revision and mock tests", category:"Subjects" },
+  { src:"/images/real-gallery-group.jpg?v=20261216-2", label:"Students of Prajnatirtha together", category:"Students" },
+  { src:"/images/real-gallery-prize.jpg?v=20261216-2", label:"Prize and certificate felicitation", category:"Achievements" },
+  { src:"/images/real-gallery-felicitation.jpg?v=20261216-2", label:"Felicitation at the centre", category:"Achievements" },
+  { src:"/images/real-gallery-outdoor.jpg?v=20261216-2", label:"Outdoor gathering with students", category:"Events" },
+  { src:"/images/real-gallery-picnic.jpg?v=20261216-2", label:"Students at an outdoor programme", category:"Events" },
 ];
 
 export const googleReviews = [

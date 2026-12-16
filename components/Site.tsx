@@ -329,8 +329,8 @@ export default function Site() {
               <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 53 reviews</span></span>
               <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">CBSE · ICSE · ISC · WBBSE · WBCHSE · Estd. 2018</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/hero.jpg?v=20261215-5" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
-              <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">Concept-first classroom learning at Prajnatirtha, Madhyamgram</figcaption>
+              <img decoding="async" src="/images/real-hero-classroom.jpg?v=20261216-2" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
+              <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">Our students in the classroom at Prajnatirtha, Madhyamgram</figcaption>
             </figure>
           </div>
         </div>
@@ -350,9 +350,9 @@ export default function Site() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <figure className="overflow-hidden rounded-3xl shadow-xl shadow-navy/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/about-students.jpg?v=20261215-5" alt="Students studying together at Prajnatirtha Coaching Centre" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/real-about-students.jpg?v=20261216-2" alt="Prajnatirtha students and teachers together at the centre" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
             <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">
-              Students learning through concepts, practice and doubt-solving. More classroom photographs are shown in the gallery below.
+              Our students and teachers at Prajnatirtha — real moments from the centre, with more photographs in the gallery below.
             </figcaption>
           </figure>
           <div>
@@ -576,16 +576,16 @@ Real student success, powered by concept clarity and consistent practice.
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/toppers.jpg?v=20261215-5" alt="Prajnatirtha Class 10 board toppers" loading="eager" className="aspect-[4/3] w-full object-cover" />
+              <img decoding="async" src="/images/real-toppers.jpg?v=20261216-2" alt="Prajnatirtha Class 10 board toppers — Raihan Islam 588, Gourav Das 574, Sumi Paul 562" loading="eager" className="aspect-[4/5] w-full object-cover object-top" />
               <div className="p-5">
                 <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">Class 10 · Board Toppers</span>
                 <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">Our Toppers Made Us Proud</h3>
                 <ul className="mt-3 divide-y divide-border text-sm">
-                  {[["1st", "588 marks"], ["2nd", "574 marks"], ["3rd", "562 marks"]].map(([rank, marks]) => (
-                    <li key={rank} className="flex items-center justify-between py-2"><span className="font-bold text-navy">{rank} · Class 10</span><span className="font-display font-extrabold text-cyanx">{marks}</span></li>
+                  {[["1st", "Raihan Islam", "Basunagar High School", "588 marks"], ["2nd", "Gourav Das", "A.P.C. Vidyayatan", "574 marks"], ["3rd", "Sumi Paul", "A.P.C. Balika Vidyalaya", "562 marks"]].map(([rank, name, school, marks]) => (
+                    <li key={rank} className="flex items-center justify-between gap-3 py-2"><span><span className="block font-bold text-navy">{rank} · {name} · Class 10</span><span className="block text-xs font-semibold text-muted">{school}</span></span><span className="shrink-0 font-display font-extrabold text-cyanx">{marks}</span></li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs leading-relaxed text-muted">Topper names will be updated here as shared by the centre.</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted">Class 10 board toppers of Prajnatirtha Coaching Centre.</p>
               </div>
             </article>
             {[
@@ -617,9 +617,9 @@ Real student success, powered by concept clarity and consistent practice.
       {/* GALLERY */}
       <section data-section="9-gallery" id="gallery" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <p className="eyebrow mx-auto flex w-fit bg-cyanx/10 text-cyanx">Photo Gallery</p>
-        <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy sm:text-4xl">Inside the classroom</h2>
+        <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy sm:text-4xl">Life at Prajnatirtha</h2>
         <div className="no-scrollbar snap-rail -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-          {["All", "Classroom", "Students", "Subjects"].map((c) => (
+          {["All", "Students", "Events", "Achievements"].map((c) => (
             <button
               key={c}
               onClick={() => { setGalleryFilter(c); setLightbox(null); }}
@@ -643,7 +643,7 @@ Real student success, powered by concept clarity and consistent practice.
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-muted">
-          Classroom learning and subject concepts — a glimpse of learning at Prajnatirtha Coaching Centre.
+          Real photographs from Prajnatirtha Coaching Centre — our students, events and achievements.
         </p>
       </section>
 
