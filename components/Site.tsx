@@ -113,7 +113,7 @@ const onboardingScreens = [
   {
     kicker: "Welcome to Prajnatirtha Coaching Centre",
     title: "Learn strong. Score higher.",
-    text: "Classes 5–12, all subjects and all boards, taught with care in Madhyamgram since 2018.",
+    text: "Classes 5–12, all subjects for CBSE, ICSE, ISC, WBBSE & WBCHSE, taught with care in Madhyamgram since 2018.",
     formula: "ESTD. 2018 · MADHYAMGRAM",
     chips: ["Classes 5–12", "10+ years specialised teachers", "★ 5.0 · 53 Google reviews"],
   },
@@ -121,7 +121,7 @@ const onboardingScreens = [
     kicker: "Discover Your Learning Journey",
     title: "Every subject. Every board.",
     text: "All subjects for Classes 5–12, Physics, Chemistry and Biology for Classes 11–12, plus spoken English and public speaking.",
-    formula: "ALL BOARDS · ALL SUBJECTS",
+    formula: "CBSE · ICSE · ISC · WBBSE · WBCHSE",
     chips: ["Specialised teachers", "Regular tests", "Personal guidance"],
   },
   {
@@ -149,7 +149,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
   return (
     <div className="fixed inset-0 z-[80] overflow-y-auto bg-navy px-5 py-8 text-white" role="dialog" aria-modal="true" aria-label="Welcome to Prajnatirtha Coaching Centre">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {["Class 5–12", "All Boards", "Spoken English", "Estd. 2018"].map((f, i) => (
+        {["Class 5–12", "CBSE · ICSE · ISC · WBBSE · WBCHSE", "Spoken English", "Estd. 2018"].map((f, i) => (
           <span key={f} className="floaty absolute font-mono text-lg font-bold text-tealx/40" style={{ left: `${8 + i * 24}%`, top: `${12 + (i % 2) * 68}%`, animationDelay: `${i * 0.7}s` }}>{f}</span>
         ))}
       </div>
@@ -284,7 +284,7 @@ export default function Site() {
       {/* HERO */}
       <section data-section="1-hero-highlights" id="home" className="relative overflow-hidden border-b-4 border-amberx bg-navy text-white">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          {["Mathematics", "Science", "English", "Biology", "All Boards"].map((f, i) => (
+          {["Mathematics", "Science", "English", "Biology", "CBSE · ICSE · ISC · WBBSE · WBCHSE"].map((f, i) => (
             <span
               key={f}
               className="floaty absolute hidden font-mono font-bold text-tealx/40 md:block"
@@ -304,7 +304,7 @@ export default function Site() {
               <span className="relative block text-amberx">Score Higher.<svg className="absolute -bottom-2 left-0 w-[min(14rem,72vw)] text-amberx" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M3 9C60 3 160 3 217 8" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/></svg></span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-cyansoft sm:text-lg">
-              Classes 5–12, all subjects and all boards — taught by specialised teachers with 10+ years experience, plus spoken English, public speaking and interview preparation in Madhyamgram.
+              Classes 5–12, all subjects for CBSE, ICSE, ISC, WBBSE & WBCHSE — taught by specialised teachers with 10+ years experience, plus spoken English, public speaking and interview preparation in Madhyamgram.
             </p>
             <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
               <a href="#courses" className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-amberx px-6 text-center font-display font-extrabold text-navy transition hover:brightness-110 sm:px-7">
@@ -319,12 +319,12 @@ export default function Site() {
               <span className="text-sm font-extrabold">5.0 <span className="text-amberx">★★★★★</span></span>
               <span className="truncate text-xs font-semibold text-muted">53 Google reviews</span>
             </a>
-            <p className="mt-4 text-sm font-semibold text-cyansoft">Classes 5–12 · All subjects · All boards · Physics · Chemistry · Biology · Spoken English</p>
+            <p className="mt-4 text-sm font-semibold text-cyansoft">Classes 5–12 · All subjects · CBSE · ICSE · ISC · WBBSE · WBCHSE · Physics · Chemistry · Biology · Spoken English</p>
           </div>
           <div className="relative">
             <figure className="relative overflow-hidden rounded-[1.75rem] bg-cobalt ring-2 ring-amberx/70 shadow-2xl">
               <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 53 reviews</span></span>
-              <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">All Boards · Estd. 2018</span>
+              <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">CBSE · ICSE · ISC · WBBSE · WBCHSE · Estd. 2018</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img decoding="async" src="/images/hero.jpg?v=20261215-5" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-cobalt object-cover object-center" loading="eager" fetchPriority="high" />
               <figcaption className="bg-navy px-5 py-3 text-xs font-semibold text-cyansoft">Concept-first classroom learning at Prajnatirtha, Madhyamgram</figcaption>
@@ -332,7 +332,7 @@ export default function Site() {
           </div>
         </div>
         {/* Highlights merged into Hero (Section 1) */}
-      <div className="relative overflow-hidden bg-amberx py-3" aria-hidden="true"><div className="ticker-track flex w-max gap-10 whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-widest text-navy">{Array(2).fill(["Classes 5–12","All Subjects","All Boards","Physics · Chemistry · Biology","Spoken English","Public Speaking","Madhyamgram · Estd. 2018"]).flat().map((t,i)=>(<span key={i}>✦ {t}</span>))}</div></div>
+      <div className="relative overflow-hidden bg-amberx py-3" aria-hidden="true"><div className="ticker-track flex w-max gap-10 whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-widest text-navy">{Array(2).fill(["Classes 5–12","All Subjects","CBSE · ICSE · ISC · WBBSE · WBCHSE","Physics · Chemistry · Biology","Spoken English","Public Speaking","Madhyamgram · Estd. 2018"]).flat().map((t,i)=>(<span key={i}>✦ {t}</span>))}</div></div>
       <div aria-label="Highlights" className="relative border-b border-border bg-white">
         <div className="no-scrollbar mx-auto flex max-w-7xl gap-8 overflow-x-auto px-4 py-5 sm:px-6 lg:justify-between">
           {[["∑","Foundation to Advanced"],["✎","Board Preparation"],["⚛","Science 11–12"],["Aa","Spoken English"],["◎","Concept-Based"],["♡","Personal Guidance"]].map(([icon,label])=>(
@@ -358,13 +358,13 @@ export default function Site() {
               Strong basics today. Confident results tomorrow.
             </h2>
             <p className="mt-5 leading-relaxed text-muted">
-              We provide teaching from Class 5 to 12 (all boards) by specialised teachers, having
+              We provide teaching from Class 5 to 12 (CBSE, ICSE, ISC, WBBSE & WBCHSE) by specialised teachers, having
               experience over 10 years. Along with all school subjects and Classes 11–12 Physics,
               Chemistry and Biology, we also offer spoken English, public speaking and interview
               preparation in Madhyamgram.
             </p>
             <ul className="mt-6 space-y-3 font-semibold text-ink">
-              {["Classes 5–12, all subjects, all boards", "Physics, Chemistry & Biology for Classes 11–12", "Spoken English, public speaking & interview preparation", "Doubt-solving and personal academic guidance"].map((t) => (
+              {["Classes 5–12, all subjects — CBSE, ICSE, ISC, WBBSE & WBCHSE", "Physics, Chemistry & Biology for Classes 11–12", "Spoken English, public speaking & interview preparation", "Doubt-solving and personal academic guidance"].map((t) => (
                 <li key={t} className="flex gap-3">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyanx/15 text-sm text-cyanx">✓</span>
                   {t}
@@ -388,7 +388,7 @@ export default function Site() {
             <h3 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Shuvankar Sir & Team</h3>
             <p className="mt-1 font-semibold text-tealx">Specialised Teachers — Prajnatirtha Coaching Centre, Estd. 2018</p>
             <p className="mt-5 leading-relaxed text-muted">
-              Led by Shuvankar Sir, our specialised teachers teach Classes 5–12 across all boards
+              Led by Shuvankar Sir, our specialised teachers teach Classes 5–12 for CBSE, ICSE, ISC, WBBSE & WBCHSE students
               with patience and personal attention — the care students and parents mention again and
               again in our Google reviews.
             </p>
@@ -396,7 +396,7 @@ export default function Site() {
               {[
                 ["Experience", "Specialised teachers, 10+ years experience", <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>],
                 ["Teaching focus", "All subjects Classes 5–12, Science for 11–12", <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></>],
-                ["Expertise", "All boards · Spoken English · Public speaking", <path d="M18 5H8l6 7-6 7h10" />],
+                ["Expertise", "CBSE · ICSE · ISC · WBBSE · WBCHSE · Spoken English · Public speaking", <path d="M18 5H8l6 7-6 7h10" />],
                 ["Philosophy", "Teach with care. Guide every student.", <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>],
               ].map(([k, v, icon]) => (
                 <div key={k as string} className="flex gap-3.5">
@@ -433,7 +433,7 @@ export default function Site() {
             Every class. Every subject.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-muted">
-            Ten focused tracks — Classes 5–12 all subjects and all boards, Classes 11–12 Physics,
+            Ten focused tracks — Classes 5–12 all subjects for CBSE, ICSE, ISC, WBBSE & WBCHSE, Classes 11–12 Physics,
             Chemistry and Biology, board preparation, spoken English and public speaking.
             Tap Enroll Now to read full course details and preview the demo admission checkout (no real charge). Fees shown are indicative — final fee and batch timings are confirmed personally by the centre.
           </p>
@@ -571,9 +571,22 @@ export default function Site() {
 Real student success, powered by concept clarity and consistent practice.
           </p>
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+            <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img decoding="async" src="/images/toppers.jpg?v=20261215-5" alt="Prajnatirtha Class 10 board toppers" loading="eager" className="aspect-[4/3] w-full object-cover" />
+              <div className="p-5">
+                <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">Class 10 · Board Toppers</span>
+                <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">Our Toppers Made Us Proud</h3>
+                <ul className="mt-3 divide-y divide-border text-sm">
+                  {[["1st", "588 marks"], ["2nd", "574 marks"], ["3rd", "562 marks"]].map(([rank, marks]) => (
+                    <li key={rank} className="flex items-center justify-between py-2"><span className="font-bold text-navy">{rank} · Class 10</span><span className="font-display font-extrabold text-cyanx">{marks}</span></li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs leading-relaxed text-muted">Topper names will be updated here as shared by the centre.</p>
+              </div>
+            </article>
             {[
-              ["/images/toppers.jpg?v=20261215-5", "Our Toppers", "588 · 574 · 562", "Our toppers made us proud — 1st 588, 2nd 574 and 3rd 562, as celebrated by the centre."],
-              ["/images/science.jpg?v=20261215-5", "Science · Classes 11–12", "Physics · Chemistry · Biology", "Specialised science teaching for Classes 11–12 across all boards."],
+              ["/images/science.jpg?v=20261215-5", "Science · Classes 11–12", "Physics · Chemistry · Biology", "Specialised science teaching for Classes 11–12 for CBSE, ICSE, ISC, WBBSE & WBCHSE students."],
               ["/images/spoken.jpg?v=20261215-5", "Spoken English", "Speak with confidence", "Spoken English, public speaking and interview preparation for students and adults."],
             ].map(([src, tag, title, text]) => (
               <article key={src} className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
@@ -737,7 +750,7 @@ Real student success, powered by concept clarity and consistent practice.
             <h2 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Visit Prajnatirtha Coaching Centre</h2>
             <dl className="mt-6">
               {[
-                ["Institute", "PRAJNATIRTHA COACHING CENTRE — Classes 5–12, all boards, Estd. 2018"],
+                ["Institute", "PRAJNATIRTHA COACHING CENTRE — Classes 5–12 — CBSE, ICSE, ISC, WBBSE & WBCHSE — Estd. 2018"],
                 ["Address", "Humaipur Road, Sarat Kanan, Patuli Shibtala, Madhyamgram, Barasat, West Bengal 700155"],
                 ["Phone / WhatsApp", "070443 73265"],
                 ["Landmark", "Patuli Shibtala, Sarat Kanan, Madhyamgram"],
@@ -776,7 +789,7 @@ Real student success, powered by concept clarity and consistent practice.
           <div>
             <Logo variant="stacked" />
             <p className="mt-4 text-sm leading-relaxed text-cyansoft">
-              Learn Strong. Score Higher. Classes 5–12, all subjects and all boards, spoken English and public speaking in Madhyamgram since 2018.
+              Learn Strong. Score Higher. Classes 5–12, all subjects for CBSE, ICSE, ISC, WBBSE & WBCHSE, spoken English and public speaking in Madhyamgram since 2018.
             </p>
           </div>
           <nav aria-label="Quick links">
@@ -801,7 +814,7 @@ Real student success, powered by concept clarity and consistent practice.
               <li>Humaipur Road, Sarat Kanan, Patuli Shibtala, Madhyamgram 700155</li>
               <li><a href="tel:+917044373265" className="hover:text-white">070443 73265</a></li>
               <li>Patuli Shibtala, Madhyamgram</li>
-              <li>All Boards · Classes 5–12 · Spoken English</li>
+              <li>CBSE · ICSE · ISC · WBBSE · WBCHSE · Classes 5–12 · Spoken English</li>
               <li>★ 5.0 · 53 Google reviews</li>
             </ul>
             <button onClick={() => setWhatsappOpen(true)} className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-tealx px-6 font-display text-sm font-extrabold text-white">
@@ -810,7 +823,7 @@ Real student success, powered by concept clarity and consistent practice.
           </div>
         </div>
         <div className="mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 pt-6 text-xs font-semibold text-cyansoft/80 sm:px-6">
-          <p>© {new Date().getFullYear()} Prajnatirtha Coaching Centre. Classes 5–12, all boards — Madhyamgram.</p>
+          <p>© {new Date().getFullYear()} Prajnatirtha Coaching Centre. Classes 5–12 — CBSE, ICSE, ISC, WBBSE & WBCHSE — Madhyamgram.</p>
           <p className="flex gap-4"><a href="/privacy" className="underline-offset-4 hover:text-white hover:underline">Privacy Policy</a><a href="/terms" className="underline-offset-4 hover:text-white hover:underline">Terms</a></p>
         </div>
       </footer>

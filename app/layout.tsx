@@ -4,14 +4,14 @@ import ImageReload from "@/components/ImageReload";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prajnatirtha-coaching-centre.vercel.app"),
-  title: "Prajnatirtha Coaching Centre | Classes 5–12, All Boards — Madhyamgram",
+  title: "Prajnatirtha Coaching Centre | Classes 5–12, CBSE, ICSE, ISC, WBBSE & WBCHSE — Madhyamgram",
   description:
-    "Prajnatirtha Coaching Centre, Madhyamgram — Classes 5–12, all boards, all subjects by specialised teachers with 10+ years experience. Physics, Chemistry, Biology, spoken English, public speaking and interview preparation. Rated 5.0 on Google (53 reviews).",
+    "Prajnatirtha Coaching Centre, Madhyamgram — Classes 5–12 (CBSE, ICSE, ISC, WBBSE & WBCHSE), all subjects by specialised teachers with 10+ years experience. Physics, Chemistry, Biology, spoken English, public speaking and interview preparation. Rated 5.0 on Google (53 reviews).",
   icons: { icon: "/prajnatirtha-icon.png?v=20261215-6", apple: "/prajnatirtha-icon.png?v=20261215-6" },
   openGraph: {
     title: "Prajnatirtha Coaching Centre — Learn Strong. Score Higher.",
     description:
-      "Classes 5–12, all boards, specialised teachers, spoken English and board preparation in Madhyamgram. Estd. 2018.",
+      "Classes 5–12 — CBSE, ICSE, ISC, WBBSE & WBCHSE — specialised teachers, spoken English and board preparation in Madhyamgram. Estd. 2018.",
     type: "website",
     images: ["/prajnatirtha-logo.png?v=20261215-6"],
   },

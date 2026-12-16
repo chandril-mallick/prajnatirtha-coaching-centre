@@ -16,7 +16,7 @@ export default function TermsPage() {
         <div className="mt-8 space-y-6 leading-relaxed text-muted">
           <section>
             <h2 className="font-display text-xl font-extrabold text-navy">Courses &amp; admission</h2>
-            <p className="mt-2">Prajnatirtha Coaching Centre offers Classes 5–12, all subjects and all boards, including Classes 11–12 Physics, Chemistry and Biology, spoken English, public speaking and interview preparation. Admission, batch allocation and batch timings are confirmed personally by the centre — completing the website demo checkout or enquiry form does not by itself confirm a seat.</p>
+            <p className="mt-2">Prajnatirtha Coaching Centre offers Classes 5–12, all subjects for CBSE, ICSE, ISC, WBBSE and WBCHSE students, including Classes 11–12 Physics, Chemistry and Biology, spoken English, public speaking and interview preparation. Admission, batch allocation and batch timings are confirmed personally by the centre — completing the website demo checkout or enquiry form does not by itself confirm a seat.</p>
           </section>
           <section>
             <h2 className="font-display text-xl font-extrabold text-navy">Indicative fees</h2>
