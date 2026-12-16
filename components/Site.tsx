@@ -41,7 +41,7 @@ function MobileFloatingLogo({ visible }: { visible: boolean }) {
       aria-label="Prajnatirtha Coaching Centre home"
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
-      className={`fixed left-1/2 top-[max(0.5rem,env(safe-area-inset-top))] z-50 -translate-x-1/2 rounded-full bg-white/95 px-4 py-2 shadow-lg shadow-navy/15 ring-1 ring-border backdrop-blur transition-opacity duration-300 lg:hidden ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`mobile-floating-logo fixed left-1/2 top-[max(0.5rem,env(safe-area-inset-top))] z-50 rounded-full bg-white/95 px-4 py-2 ring-1 ring-border backdrop-blur transition-opacity duration-300 lg:hidden ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       {/* Light logo (navy + gold text) on a white pill over the white hero */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
