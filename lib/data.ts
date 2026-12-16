@@ -76,11 +76,11 @@ export const faqs = [
 ];
 
 export const gallery = [
-  { src:"/images/real-gallery-group.jpg?v=20261216-2", label:"Students of Prajnatirtha together", category:"Students" },
-  { src:"/images/real-gallery-prize.jpg?v=20261216-2", label:"Prize and certificate felicitation", category:"Achievements" },
-  { src:"/images/real-gallery-felicitation.jpg?v=20261216-2", label:"Felicitation at the centre", category:"Achievements" },
-  { src:"/images/real-gallery-outdoor.jpg?v=20261216-2", label:"Outdoor gathering with students", category:"Events" },
-  { src:"/images/real-gallery-picnic.jpg?v=20261216-2", label:"Students at an outdoor programme", category:"Events" },
+  { src:"/images/real-gallery-group.jpg?v=20261216-3", label:"Students of Prajnatirtha together", category:"Students" },
+  { src:"/images/real-gallery-prize.jpg?v=20261216-3", label:"Prize and certificate felicitation", category:"Achievements" },
+  { src:"/images/real-gallery-felicitation.jpg?v=20261216-3", label:"Felicitation at the centre", category:"Achievements" },
+  { src:"/images/real-gallery-outdoor.jpg?v=20261216-3", label:"Outdoor gathering with students", category:"Events" },
+  { src:"/images/real-gallery-picnic.jpg?v=20261216-3", label:"Students at an outdoor programme", category:"Events" },
 ];
 
 export const googleReviews = [

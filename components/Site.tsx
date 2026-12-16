@@ -24,7 +24,7 @@ function Logo({ variant = "horizontal" }: { variant?: "horizontal" | "stacked" }
     <a href="#home" className="inline-flex shrink-0 items-center" aria-label="Prajnatirtha Coaching Centre home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={variant === "stacked" ? "/prajnatirtha-logo.png?v=20261215-6" : "/prajnatirtha-logo-horizontal-light.png?v=20261216-1"}
+        src={variant === "stacked" ? "/prajnatirtha-logo.png?v=20261216-3" : "/prajnatirtha-logo-horizontal-light.png?v=20261216-3"}
         alt="Prajnatirtha Coaching Centre"
         width={variant === "stacked" ? 756 : 1082}
         height={variant === "stacked" ? 864 : 360}
@@ -45,7 +45,7 @@ function MobileFloatingLogo({ visible }: { visible: boolean }) {
     >
       {/* Light logo (navy + gold text) on a white pill over the white hero */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img decoding="async" src="/prajnatirtha-logo-horizontal-light.png?v=20261216-1" alt="Prajnatirtha Coaching Centre" width={1082} height={360} className="brand-logo h-12 w-auto max-w-[76vw]" loading="eager" />
+      <img decoding="async" src="/prajnatirtha-logo-horizontal-light.png?v=20261216-3" alt="Prajnatirtha Coaching Centre" width={1082} height={360} className="brand-logo h-12 w-auto max-w-[76vw]" loading="eager" />
     </a>
   );
 }
@@ -161,7 +161,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
         <div key={step} className="fade-up w-full text-center">
           <div className="mx-auto mb-6 w-fit">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/prajnatirtha-logo.png?v=20261215-6" alt="Prajnatirtha Coaching Centre" width={756} height={864} className="brand-logo floating-logo mx-auto h-36 w-auto max-w-[86vw] sm:h-44" loading="eager" />
+            <img decoding="async" src="/prajnatirtha-logo.png?v=20261216-3" alt="Prajnatirtha Coaching Centre" width={756} height={864} className="brand-logo floating-logo mx-auto h-36 w-auto max-w-[86vw] sm:h-44" loading="eager" />
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-amberx">{s.kicker}</p>
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{s.title}</h1>
@@ -329,7 +329,7 @@ export default function Site() {
               <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 53 reviews</span></span>
               <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">CBSE · ICSE · ISC · WBBSE · WBCHSE · Estd. 2018</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/real-hero-classroom.jpg?v=20261216-2" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
+              <img decoding="async" src="/images/real-hero-classroom.jpg?v=20261216-3" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
               <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">Our students in the classroom at Prajnatirtha, Madhyamgram</figcaption>
             </figure>
           </div>
@@ -350,7 +350,7 @@ export default function Site() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <figure className="overflow-hidden rounded-3xl shadow-xl shadow-navy/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/real-about-students.jpg?v=20261216-2" alt="Prajnatirtha students and teachers together at the centre" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/real-about-students.jpg?v=20261216-3" alt="Prajnatirtha students and teachers together at the centre" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
             <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">
               Our students and teachers at Prajnatirtha — real moments from the centre, with more photographs in the gallery below.
             </figcaption>
@@ -384,7 +384,7 @@ export default function Site() {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <figure className="aesthetic-side relative min-h-[300px] overflow-hidden sm:min-h-[380px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/teacher.jpg?v=20261215-5" alt="Teacher explaining at the whiteboard at Prajnatirtha Coaching Centre" className="absolute inset-0 h-full w-full bg-mist object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/teacher.jpg?v=20261216-3" alt="Teacher explaining at the whiteboard at Prajnatirtha Coaching Centre" className="absolute inset-0 h-full w-full bg-mist object-cover object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Teacher</p>
@@ -550,10 +550,10 @@ export default function Site() {
         </div>
         <div ref={diagramsRailRef} className="no-scrollbar snap-rail mx-auto mt-10 flex max-w-7xl gap-4 overflow-x-auto px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-4 lg:overflow-visible" aria-label="Subjects carousel">
           {[
-            ["/images/diagram-maths.svg?v=20261215-5", "Mathematics", "Practice daily, score higher"],
-            ["/images/diagram-science.svg?v=20261215-5", "Science", "Observe, experiment, conclude"],
-            ["/images/diagram-english.svg?v=20261215-5", "English", "Read, speak and write with confidence"],
-            ["/images/diagram-biology.svg?v=20261215-5", "Biology", "Diagrams and concepts, cell by cell"],
+            ["/images/diagram-maths.svg?v=20261216-3", "Mathematics", "Practice daily, score higher"],
+            ["/images/diagram-science.svg?v=20261216-3", "Science", "Observe, experiment, conclude"],
+            ["/images/diagram-english.svg?v=20261216-3", "English", "Read, speak and write with confidence"],
+            ["/images/diagram-biology.svg?v=20261216-3", "Biology", "Diagrams and concepts, cell by cell"],
           ].map(([src, title, text]) => (
             <figure key={src} className="card-lift w-[min(82vw,340px)] shrink-0 overflow-hidden rounded-[1.75rem] bg-navy shadow-lg sm:w-[46vw] lg:w-auto lg:max-w-none">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -576,7 +576,7 @@ Real student success, powered by concept clarity and consistent practice.
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/real-toppers.jpg?v=20261216-2" alt="Prajnatirtha Class 10 board toppers — Raihan Islam 588, Gourav Das 574, Sumi Paul 562" loading="eager" className="aspect-[4/5] w-full object-cover object-top" />
+              <img decoding="async" src="/images/real-toppers.jpg?v=20261216-3" alt="Prajnatirtha Class 10 board toppers — Raihan Islam 588, Gourav Das 574, Sumi Paul 562" loading="eager" className="aspect-[4/5] w-full object-cover object-top" />
               <div className="p-5">
                 <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">Class 10 · Board Toppers</span>
                 <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">Our Toppers Made Us Proud</h3>
@@ -589,8 +589,8 @@ Real student success, powered by concept clarity and consistent practice.
               </div>
             </article>
             {[
-              ["/images/science.jpg?v=20261215-5", "Science · Classes 11–12", "Physics · Chemistry · Biology", "Specialised science teaching for Classes 11–12 for CBSE, ICSE, ISC, WBBSE & WBCHSE students."],
-              ["/images/spoken.jpg?v=20261215-5", "Spoken English", "Speak with confidence", "Spoken English, public speaking and interview preparation for students and adults."],
+              ["/images/science.jpg?v=20261216-3", "Science · Classes 11–12", "Physics · Chemistry · Biology", "Specialised science teaching for Classes 11–12 for CBSE, ICSE, ISC, WBBSE & WBCHSE students."],
+              ["/images/spoken.jpg?v=20261216-3", "Spoken English", "Speak with confidence", "Spoken English, public speaking and interview preparation for students and adults."],
             ].map(([src, tag, title, text]) => (
               <article key={src} className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -634,7 +634,7 @@ Real student success, powered by concept clarity and consistent practice.
           {visibleGallery.map((g, idx) => (
               <button key={g.src} onClick={() => setLightbox(idx)} aria-label={`Open photo: ${g.label}`} className="group relative block aspect-square w-full overflow-hidden rounded-2xl text-left sm:rounded-3xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img decoding="async" src={g.src} alt={g.label} loading="eager" className="absolute inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+                <img decoding="async" src={g.src} alt={g.label} loading="eager" className={`absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 ${g.src.includes("picnic") ? "object-top" : "object-center"}`} />
                 <span className="absolute inset-x-0 bottom-0 bg-navy/85 px-2.5 py-2 text-[10px] font-bold leading-snug text-white sm:px-4 sm:py-3 sm:text-sm">
                   <span className="line-clamp-2">{g.label}</span>
                   <span className="mt-0.5 hidden font-semibold text-cyansoft sm:block">{g.category}</span>
