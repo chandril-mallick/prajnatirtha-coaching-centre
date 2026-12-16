@@ -149,7 +149,9 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
   }, [last, onDone]);
   return (
     <div className="fixed inset-0 z-[80] overflow-y-auto bg-navy px-5 py-8 text-white" role="dialog" aria-modal="true" aria-label="Welcome to Prajnatirtha Coaching Centre">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {/* Decorative side labels hidden on mobile so the loading/onboarding
+          logo sits clean with no grid-like elements beside it. */}
+      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block" aria-hidden="true">
         {["Class 5–12", "CBSE · ICSE · ISC · WBBSE · WBCHSE", "Spoken English", "Estd. 2018"].map((f, i) => (
           <span key={f} className="floaty absolute font-mono text-lg font-bold text-tealx/40" style={{ left: `${8 + i * 24}%`, top: `${12 + (i % 2) * 68}%`, animationDelay: `${i * 0.7}s` }}>{f}</span>
         ))}
