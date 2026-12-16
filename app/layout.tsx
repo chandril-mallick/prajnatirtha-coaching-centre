@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0B1F4A",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <link rel="preload" as="image" href="/images/hero.jpg?v=20261215-5" fetchPriority="high" />
-        <link rel="preload" as="image" href="/prajnatirtha-logo-horizontal.png?v=20261215-6" fetchPriority="high" />
+        <link rel="preload" as="image" href="/prajnatirtha-logo-horizontal-light.png?v=20261216-1" fetchPriority="high" />
         <link rel="preload" as="image" href="/prajnatirtha-logo.png?v=20261215-6" />
       </head>
       <body><ImageReload />{children}</body>

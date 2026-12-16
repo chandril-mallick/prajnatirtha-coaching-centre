@@ -6,13 +6,13 @@
 
 html {
   scroll-behavior: smooth;
-  /* Navy canvas: overscroll / safe-area beyond the page (hero at top,
-     footer + bottom nav at bottom) is navy, never a white strip. */
-  background: #0B1F4A;
+  /* White canvas: home hero/header are white, so overscroll at the top
+     matches the hero. Footer + bottom nav carry their own navy surface. */
+  background: #FFFFFF;
 }
 body {
   @apply text-ink font-sans antialiased;
-  background: #0B1F4A;
+  background: #FFFFFF;
   margin-bottom: 0;
   padding-bottom: 0;
 }
@@ -117,7 +117,7 @@ h2{font-size:clamp(1.65rem,7vw,2.5rem);line-height:1.15}
   /* Nav sits flush at viewport bottom: safe-area inset is inside the
      navy nav surface (no transparent blank strip below it). Footer
      padding alone reserves clearance, so body needs no extra padding. */
-  body{padding-bottom:0;margin-bottom:0;background:#0B1F4A}
+  body{padding-bottom:0;margin-bottom:0;background:#FFFFFF}
   footer{margin-bottom:0}
   .bottom-nav{bottom:0;margin-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
   .bottom-nav a,.bottom-nav button{min-width:0}

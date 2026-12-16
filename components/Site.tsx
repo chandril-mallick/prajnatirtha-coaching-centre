@@ -15,15 +15,16 @@ const NAV = [
 ] as const;
 
 /* Real institute logo (navy/gold shield, Estd. 2018), extracted from the
-   supplied artwork with the black background cleared to transparent —
-   floats directly on dark surfaces, never on a white card. Horizontal
-   lockup for header/mobile, stacked shield for onboarding/footer. */
+   supplied artwork with the black background cleared to transparent.
+   Home/header are white, so the horizontal lockup uses the light variant:
+   PRAJNATIRTHA in navy (near-black blue) + COACHING CENTRE in gold.
+   Stacked shield stays for the dark onboarding/footer. */
 function Logo({ variant = "horizontal" }: { variant?: "horizontal" | "stacked" }) {
   return (
     <a href="#home" className="inline-flex shrink-0 items-center" aria-label="Prajnatirtha Coaching Centre home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={variant === "stacked" ? "/prajnatirtha-logo.png?v=20261215-6" : "/prajnatirtha-logo-horizontal.png?v=20261215-6"}
+        src={variant === "stacked" ? "/prajnatirtha-logo.png?v=20261215-6" : "/prajnatirtha-logo-horizontal-light.png?v=20261216-1"}
         alt="Prajnatirtha Coaching Centre"
         width={variant === "stacked" ? 756 : 1082}
         height={variant === "stacked" ? 864 : 360}
@@ -40,11 +41,11 @@ function MobileFloatingLogo({ visible }: { visible: boolean }) {
       aria-label="Prajnatirtha Coaching Centre home"
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
-      className={`fixed left-1/2 top-[max(0.5rem,env(safe-area-inset-top))] z-50 -translate-x-1/2 rounded-full bg-navy/90 px-4 py-2 shadow-lg shadow-navy/30 ring-1 ring-white/15 backdrop-blur transition-opacity duration-300 lg:hidden ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`fixed left-1/2 top-[max(0.5rem,env(safe-area-inset-top))] z-50 -translate-x-1/2 rounded-full bg-white/95 px-4 py-2 shadow-lg shadow-navy/15 ring-1 ring-border backdrop-blur transition-opacity duration-300 lg:hidden ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
-      {/* Transparent logo floating directly on the hero — no card behind it */}
+      {/* Light logo (navy + gold text) on a white pill over the white hero */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img decoding="async" src="/prajnatirtha-logo-horizontal.png?v=20261215-6" alt="Prajnatirtha Coaching Centre" width={1082} height={360} className="brand-logo floating-logo h-12 w-auto max-w-[76vw]" loading="eager" />
+      <img decoding="async" src="/prajnatirtha-logo-horizontal-light.png?v=20261216-1" alt="Prajnatirtha Coaching Centre" width={1082} height={360} className="brand-logo h-12 w-auto max-w-[76vw]" loading="eager" />
     </a>
   );
 }
@@ -265,12 +266,12 @@ export default function Site() {
       <MobileFloatingLogo visible={logoVisible && !showOnboarding} />
 
       {/* Desktop NAV */}
-      <header className="sticky top-0 z-50 hidden bg-navy shadow-lg shadow-navy/20 lg:block">
+      <header className="sticky top-0 z-50 hidden border-b border-border bg-white shadow-sm shadow-navy/5 lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-3">
           <Logo />
           <nav className="flex items-center gap-1" aria-label="Primary">
             {NAV.map(([label, href]) => (
-              <a key={href} href={href} className="rounded-full px-3.5 py-2 text-sm font-semibold text-cyansoft transition hover:bg-white/10 hover:text-white">
+              <a key={href} href={href} className="rounded-full px-3.5 py-2 text-sm font-semibold text-navy transition hover:bg-mist hover:text-cobalt">
                 {label}
               </a>
             ))}
@@ -282,12 +283,12 @@ export default function Site() {
       </header>
 
       {/* HERO */}
-      <section data-section="1-hero-highlights" id="home" className="relative overflow-hidden border-b-4 border-amberx bg-navy text-white">
+      <section data-section="1-hero-highlights" id="home" className="relative overflow-hidden border-b-4 border-amberx bg-white text-navy">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {["Mathematics", "Science", "English", "Biology", "CBSE · ICSE · ISC · WBBSE · WBCHSE"].map((f, i) => (
             <span
               key={f}
-              className="floaty absolute hidden font-mono font-bold text-tealx/40 md:block"
+              className="floaty absolute hidden font-mono font-bold text-cyanx/15 md:block"
               style={{ left: `${4 + i * 20}%`, top: `${10 + (i % 3) * 30}%`, animationDelay: `${i * 0.6}s` }}
             >
               {f}
@@ -296,38 +297,38 @@ export default function Site() {
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-12 pt-28 sm:gap-8 sm:px-6 sm:pb-16 sm:pt-32 lg:grid-cols-2 lg:pb-24 lg:pt-16">
           <div className="fade-up relative z-10">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyansoft ring-1 ring-cyanx/30">
+            <p className="inline-flex items-center gap-2 rounded-full bg-amberx/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-navy ring-1 ring-amberx/50">
               Learn · Explore · Excel
             </p>
             <h1 className="text-balance mt-5 font-display text-[clamp(2.35rem,11vw,4.5rem)] font-extrabold leading-[1.02] tracking-tight">
               Learn Strong.
-              <span className="relative block text-amberx">Score Higher.<svg className="absolute -bottom-2 left-0 w-[min(14rem,72vw)] text-amberx" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M3 9C60 3 160 3 217 8" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/></svg></span>
+              <span className="relative block text-cobalt">Score Higher.<svg className="absolute -bottom-2 left-0 w-[min(14rem,72vw)] text-amberx" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M3 9C60 3 160 3 217 8" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/></svg></span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-cyansoft sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Classes 5–12, all subjects for CBSE, ICSE, ISC, WBBSE & WBCHSE — taught by specialised teachers with 10+ years experience, plus spoken English, public speaking and interview preparation in Madhyamgram.
             </p>
             <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
               <a href="#courses" className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-amberx px-6 text-center font-display font-extrabold text-navy transition hover:brightness-110 sm:px-7">
                 Explore Courses
               </a>
-              <a href="/checkout" className="inline-flex min-h-[52px] items-center justify-center rounded-full px-6 text-center font-display font-extrabold text-white ring-2 ring-cyanx transition hover:bg-cyanx/15 sm:px-7">
+              <a href="/checkout" className="inline-flex min-h-[52px] items-center justify-center rounded-full px-6 text-center font-display font-extrabold text-navy ring-2 ring-navy transition hover:bg-navy hover:text-white sm:px-7">
                 Enroll Now →
               </a>
             </div>
-            <a href="#reviews" className="mt-7 flex w-fit max-w-full items-center gap-3 rounded-full bg-white py-2 pl-3 pr-4 text-navy shadow-lg">
+            <a href="#reviews" className="mt-7 flex w-fit max-w-full items-center gap-3 rounded-full bg-white py-2 pl-3 pr-4 text-navy shadow-md ring-1 ring-border">
               <GoogleG className="h-6 w-6 shrink-0" />
               <span className="text-sm font-extrabold">5.0 <span className="text-amberx">★★★★★</span></span>
               <span className="truncate text-xs font-semibold text-muted">53 Google reviews</span>
             </a>
-            <p className="mt-4 text-sm font-semibold text-cyansoft">Classes 5–12 · All subjects · CBSE · ICSE · ISC · WBBSE · WBCHSE · Physics · Chemistry · Biology · Spoken English</p>
+            <p className="mt-4 text-sm font-semibold text-muted">Classes 5–12 · All subjects · CBSE · ICSE · ISC · WBBSE · WBCHSE · Physics · Chemistry · Biology · Spoken English</p>
           </div>
           <div className="relative">
-            <figure className="relative overflow-hidden rounded-[1.75rem] bg-cobalt ring-2 ring-amberx/70 shadow-2xl">
+            <figure className="relative overflow-hidden rounded-[1.75rem] bg-mist ring-2 ring-amberx shadow-xl shadow-navy/15">
               <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 53 reviews</span></span>
               <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">CBSE · ICSE · ISC · WBBSE · WBCHSE · Estd. 2018</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/hero.jpg?v=20261215-5" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-cobalt object-cover object-center" loading="eager" fetchPriority="high" />
-              <figcaption className="bg-navy px-5 py-3 text-xs font-semibold text-cyansoft">Concept-first classroom learning at Prajnatirtha, Madhyamgram</figcaption>
+              <img decoding="async" src="/images/hero.jpg?v=20261215-5" alt="Students learning at Prajnatirtha Coaching Centre, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
+              <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">Concept-first classroom learning at Prajnatirtha, Madhyamgram</figcaption>
             </figure>
           </div>
         </div>
