@@ -723,23 +723,20 @@ Real student success, powered by concept clarity and consistent practice.
 
       {/* ADMISSION + CONTACT (Section 12) */}
       <section data-section="12-admission-contact" id="enroll" className="scroll-mt-20">
-        <div className="bg-navy py-10 text-white lg:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Admission Open · Enroll Now</p>
-          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Start your learning journey</h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-cyansoft">
+        <div className="bg-mist py-12 text-ink lg:py-16">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-cobalt">Admission Open · Enroll Now</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Start your learning journey</h2>
+          <p className="mt-3 max-w-xl leading-relaxed text-muted">
             Quick admission enquiry in 5 simple steps. Final fee and batch are confirmed by the centre.
           </p>
-          <ul className="mt-6 flex flex-wrap justify-center gap-2 text-xs font-bold" aria-label="Admission reassurance">
-            {["PhonePe · Google Pay · UPI · Card", "Demo checkout · No real charge", "WhatsApp follow-up ready", "Madhyamgram · Estd. 2018"].map((chip) => (
-              <li key={chip} className="rounded-full bg-white/10 px-3.5 py-1.5 text-white ring-1 ring-white/15">{chip}</li>
-            ))}
-          </ul>
-          <a href={enrollCourse ? `/checkout?course=${enrollCourse.id}` : "/checkout"} className="mx-auto mt-6 grid min-h-[52px] w-full max-w-xl place-items-center rounded-full bg-amberx px-8 text-center font-display text-lg font-extrabold text-navy shadow-xl shadow-amberx/25 transition hover:brightness-110">
-            Enroll Now · Preview Demo Checkout →
-          </a>
-          <p className="mt-4 text-center text-sm font-bold text-cyansoft">— or send a quick enquiry first —</p>
-          <div className="mt-6">
+          <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <a href={enrollCourse ? `/checkout?course=${enrollCourse.id}` : "/checkout"} className="inline-flex min-h-[44px] items-center font-display font-extrabold text-cobalt underline decoration-amberx decoration-2 underline-offset-4">
+              Enroll Now · Preview Demo Checkout →
+            </a>
+            <span className="font-semibold text-muted">PhonePe · Google Pay · UPI · Card · No real charge</span>
+          </p>
+          <div className="mt-8 border-t border-border pt-8">
             <EnrollForm preselected={enrollCourse} />
           </div>
         </div>
@@ -981,7 +978,7 @@ function Modal({ children, onClose, label }: { children: React.ReactNode; onClos
 
 function EnrollForm({ preselected }: { preselected: Course | null }) {
   const [step, setStep] = useState(0);
-  const [courseId, setCourseId] = useState(preselected?.id ?? courses[0].id);
+  const [courseId, setCourseId] = useState(preselected?.id ?? "");
   const [form, setForm] = useState({
     student: "",
     guardian: "",
@@ -1011,6 +1008,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
   };
 
   const next = () => {
+    if (step === 0 && !courseId) return setError("Please select a course to continue.");
     if (step === 1 && !form.student.trim()) return setError("Please enter the student's full name.");
     if (step === 2) {
       if (!/^[6-9]\d{9}$/.test(form.phone.replace(/[\s-]/g, "").replace(/^\+91/, "")))
@@ -1028,13 +1026,14 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
 
   const reset = () => {
     setStep(0);
+    setCourseId("");
     setReference("");
     setAgreed(false);
     setError("");
   };
 
   const inputCls =
-    "min-h-[46px] w-full rounded-xl border border-border bg-white px-4 font-semibold text-ink outline-none transition placeholder:font-medium placeholder:text-muted/70 focus:border-cyanx focus:ring-2 focus:ring-cyanx/25";
+    "min-h-[48px] w-full rounded-md border border-border bg-white px-3.5 font-semibold text-ink outline-none transition placeholder:font-medium placeholder:text-muted/70 focus:border-cobalt focus:ring-2 focus:ring-cobalt/15";
   const labelCls = "mb-1.5 block text-sm font-bold text-navy";
   const helpCls = "mt-1.5 text-xs font-medium leading-relaxed text-muted";
   const stepLabels = ["Course", "Student", "Guardian", "Preferences", "Review"];
@@ -1042,33 +1041,31 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
 
   if (step === 5) {
     return (
-      <div className="fade-up rounded-3xl bg-white p-5 text-center text-ink sm:p-8">
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-tealx/15 text-4xl text-tealx" aria-hidden="true">✓</div>
+      <div className="fade-up text-ink">
+        <div className="grid h-14 w-14 place-items-center rounded-full border-2 border-tealx text-2xl font-extrabold text-tealx" aria-hidden="true">✓</div>
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-tealx">Admission enquiry confirmed · No payment taken today</p>
         <h3 className="mt-2 font-display text-3xl font-extrabold text-navy">You&apos;re on the list, {form.student.split(" ")[0] || "student"}!</h3>
-        <p className="mx-auto mt-3 max-w-lg text-muted">
+        <p className="mt-3 max-w-lg leading-relaxed text-muted">
           Admission enquiry for <strong className="text-ink">{form.student}</strong> — {course.title} at {form.centre}.
           Amount due today: <strong className="text-ink">₹0</strong>.
         </p>
-        <p className="mt-4 inline-block rounded-full bg-mist px-5 py-2 font-display font-extrabold text-navy ring-1 ring-border">
-          Reference: {reference}
-        </p>
-        <ol className="mx-auto mt-7 grid max-w-2xl gap-3 text-left sm:grid-cols-3">
+        <p className="mt-4 font-mono text-sm font-bold text-navy">Reference: {reference}</p>
+        <ol className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
           {[
             ["1 · We confirm", "The centre confirms batch timing and the real fee on your preferred contact method."],
             ["2 · Visit the centre", "Attend at Patuli Shibtala, Madhyamgram, or join online if confirmed for your batch."],
             ["3 · Start learning", "Get notes, chapter plan and doubt support from your first class."],
           ].map(([title, text]) => (
-            <li key={title} className="rounded-2xl bg-mist p-4 ring-1 ring-border">
+            <li key={title}>
               <span className="font-display text-sm font-extrabold text-navy">{title}</span>
               <span className="mt-1 block text-sm leading-relaxed text-muted">{text}</span>
             </li>
           ))}
         </ol>
-        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted">
+        <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
           Send this enquiry on WhatsApp below and the centre will confirm your batch timing and fee.
         </p>
-        <div className="mt-7 grid gap-3 sm:flex sm:justify-center">
+        <div className="mt-6 grid gap-3 sm:flex">
           <a
             href={`https://wa.me/917044373265?text=${encodeURIComponent(whatsappText)}`}
             target="_blank"
@@ -1077,7 +1074,7 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
           >
             <span className="inline-flex items-center gap-2"><WhatsAppIcon /> Send enquiry on WhatsApp</span>
           </a>
-          <button onClick={reset} className="min-h-[52px] rounded-full px-7 font-display font-extrabold text-navy ring-2 ring-navy">
+          <button onClick={reset} className="min-h-[52px] rounded-full px-7 font-display font-extrabold text-navy ring-1 ring-navy">
             Buy another course
           </button>
         </div>
@@ -1086,67 +1083,72 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
   }
 
   return (
-    <div className="scroll-mb-40 rounded-2xl bg-white p-4 pb-4 text-ink ring-1 ring-border sm:p-5">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyanx">Admission enquiry</p>
-        <p className="shrink-0 rounded-full bg-mist px-3 py-1 text-xs font-extrabold text-navy ring-1 ring-border">Step {step + 1} of 5</p>
+    <div className="text-ink">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-cobalt">Admission Enquiry</p>
+        <p className="text-sm font-bold text-muted">Step {step + 1} of 5</p>
       </div>
-      <ol className="mt-4 flex items-start gap-1.5" aria-label={`Step ${step + 1} of 5: ${stepLabels[step]}`}>
+      <ol className="mt-3 grid grid-cols-5 gap-2" aria-label={`Step ${step + 1} of 5: ${stepLabels[step]}`}>
         {stepLabels.map((label, i) => (
-          <li key={label} className="flex-1">
+          <li key={label} className="min-w-0">
             <button
               type="button"
               disabled={i >= step}
               onClick={() => i < step && setStep(i)}
               aria-current={i === step ? "step" : undefined}
               aria-label={i < step ? `Go back to ${label}` : label}
-              className="block w-full text-left disabled:cursor-default"
+              className="flex min-h-[44px] w-full flex-col gap-2 text-left disabled:cursor-default"
             >
-              <span className={`block h-2 rounded-full transition ${i <= step ? "bg-amberx" : "bg-border"}`} />
-              <span className={`mt-1.5 block text-[9px] font-bold uppercase leading-tight tracking-wide min-[420px]:text-[11px] ${i === step ? "text-navy" : "text-muted"}`}>{label}</span>
+              <span className={`block h-[3px] w-full rounded-full ${i === step ? "bg-amberx" : i < step ? "bg-navy" : "bg-border"}`} />
+              <span className={`block text-[9px] font-bold uppercase leading-tight min-[360px]:text-[10px] sm:text-[11px] ${i === step ? "text-navy" : "text-muted"}`}>{label}</span>
             </button>
           </li>
         ))}
       </ol>
 
       {step > 0 && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 ring-1 ring-border">
-          <p className="text-sm font-semibold text-muted">
-            Selected course <span className="block font-display text-base font-extrabold text-navy sm:inline">{course.title}</span>
-            <span className="block text-xs font-bold text-tealx sm:inline"> · ₹{course.fee.toLocaleString("en-IN")}/month indicative</span>
+        <div className="mt-2 flex items-center justify-between gap-4 border-y border-border py-3">
+          <p className="min-w-0 text-sm text-muted">
+            Selected course
+            <span className="block truncate font-display font-extrabold text-navy">{course.title}</span>
+            <span className="block text-xs font-semibold">₹{course.fee.toLocaleString("en-IN")}/month indicative</span>
           </p>
-          <button type="button" onClick={() => setStep(0)} className="min-h-[40px] rounded-full px-4 text-sm font-extrabold text-navy ring-1 ring-border transition hover:ring-cyanx">Change</button>
+          <button type="button" onClick={() => setStep(0)} className="min-h-[44px] shrink-0 px-2 text-sm font-extrabold text-cobalt underline decoration-amberx decoration-2 underline-offset-4">Change</button>
         </div>
       )}
 
       {step === 0 && (
-        <fieldset className="mt-5">
-          <legend className="font-display text-xl font-extrabold text-navy">1. Choose a course</legend>
-          <p className="mt-1 text-sm text-muted">Tap a course to select it. Batch timing is confirmed by the centre.</p>
-          <div className="mt-3 grid max-h-[330px] gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
-            {courses.map((c) => (
-              <label
-                key={c.id}
-                className={`block cursor-pointer rounded-xl px-3 py-2.5 ring-1 ring-border transition ${courseId === c.id ? "bg-navy text-white" : "bg-white hover:bg-mist"}`}
-              >
-                <input type="radio" name="course" value={c.id} checked={courseId === c.id} onChange={() => setCourseId(c.id)} className="sr-only" />
-                <span className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: c.accent }}>{c.category} · {c.klass}</span>
-                  <span aria-hidden="true" className={`grid h-6 w-6 place-items-center rounded-full text-xs font-extrabold ${courseId === c.id ? "bg-amberx text-navy" : "bg-mist text-muted ring-1 ring-border"}`}>{courseId === c.id ? "✓" : ""}</span>
-                </span>
-                <span className="mt-1.5 block font-display font-extrabold leading-snug">{c.title}</span>
-                <span className={`mt-0.5 block text-xs font-bold ${courseId === c.id ? "text-amberx" : "text-tealx"}`}>₹{c.fee.toLocaleString("en-IN")}/month indicative · final fee confirmed by centre</span>
-              </label>
-            ))}
+        <fieldset className="mt-6 min-w-0">
+          <legend className="float-left w-full font-display text-2xl font-extrabold text-navy">Choose your course</legend>
+          <p className="clear-both pt-2 text-sm leading-relaxed text-muted">Select a course to continue. Batch timing and final fees will be confirmed by the centre.</p>
+          <div className="mt-4 divide-y divide-border border-y border-border">
+            {courses.map((c) => {
+              const selectedCourse = courseId === c.id;
+              return (
+                <label
+                  key={c.id}
+                  className={`flex min-h-[72px] cursor-pointer items-center gap-4 px-3 py-4 transition focus-within:ring-2 focus-within:ring-inset focus-within:ring-cobalt/40 sm:px-4 ${selectedCourse ? "bg-amberx/10 shadow-[inset_3px_0_0_#C9A227]" : "hover:bg-white/70"}`}
+                >
+                  <input type="radio" name="course" value={c.id} checked={selectedCourse} onChange={() => { setCourseId(c.id); if (error) setError(""); }} className="sr-only" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-cobalt">{c.category} · {c.klass}</span>
+                    <span className="mt-1 block break-words font-display text-base font-extrabold leading-snug text-navy sm:text-lg">{c.title}</span>
+                    <span className="mt-1 block text-sm font-medium text-muted">₹{c.fee.toLocaleString("en-IN")}/month indicative · Final fee confirmed by centre</span>
+                  </span>
+                  <span aria-hidden="true" className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-extrabold ${selectedCourse ? "bg-amberx text-navy" : "border border-slate-300 text-transparent"}`}>✓</span>
+                  {selectedCourse && <span className="sr-only">Selected</span>}
+                </label>
+              );
+            })}
           </div>
         </fieldset>
       )}
 
       {step === 1 && (
-        <div className="mt-5">
-          <h3 className="font-display text-xl font-extrabold text-navy">2. Student details</h3>
-          <p className="mt-1.5 text-sm text-muted">Only the student name is required in this step. Your details help Sir suggest the right batch.</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6">
+          <h3 className="font-display text-2xl font-extrabold text-navy">Student details</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">Only the student name is required in this step. Your details help Sir suggest the right batch.</p>
+          <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
             <div><label className={labelCls} htmlFor="student">Student full name *</label><input id="student" className={inputCls} value={form.student} onChange={set("student")} autoComplete="name" placeholder="e.g. Aarav Sharma" /></div>
             <div>
               <label className={labelCls} htmlFor="klass">Current class</label>
@@ -1160,10 +1162,10 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
       )}
 
       {step === 2 && (
-        <div className="mt-5">
-          <h3 className="font-display text-xl font-extrabold text-navy">3. Parent / guardian contact details</h3>
-          <p className="mt-1.5 text-sm text-muted">A mobile number is required so batch and fee details can be shared.</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6">
+          <h3 className="font-display text-2xl font-extrabold text-navy">Parent / guardian contact details</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">A mobile number is required so batch and fee details can be shared.</p>
+          <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
             <div><label className={labelCls} htmlFor="guardian">Parent / guardian name</label><input id="guardian" className={inputCls} value={form.guardian} onChange={set("guardian")} autoComplete="name" placeholder="Optional" /></div>
             <div><label className={labelCls} htmlFor="phone">Mobile number *</label><input id="phone" className={inputCls} value={form.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="10-digit mobile" aria-describedby="phone-help" /><p id="phone-help" className={helpCls}>Used for batch timing, fee and admission updates.</p></div>
             <div><label className={labelCls} htmlFor="email">Email</label><input id="email" className={inputCls} value={form.email} onChange={set("email")} type="email" autoComplete="email" placeholder="Optional" /></div>
@@ -1173,10 +1175,10 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
       )}
 
       {step === 3 && (
-        <div className="mt-5">
-          <h3 className="font-display text-xl font-extrabold text-navy">4. Preferences or a question</h3>
-          <p className="mt-1.5 text-sm text-muted">Tell us the goal and centre — exact batch timing is confirmed after enquiry.</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6">
+          <h3 className="font-display text-2xl font-extrabold text-navy">Preferences or a question</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">Tell us the goal and centre — exact batch timing is confirmed after enquiry.</p>
+          <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
             <div>
               <label className={labelCls} htmlFor="target">Target examination</label>
               <select id="target" className={inputCls} value={form.target} onChange={set("target")}>
@@ -1201,74 +1203,81 @@ function EnrollForm({ preselected }: { preselected: Course | null }) {
       )}
 
       {step === 4 && (
-        <div className="mt-5">
-          <h3 className="font-display text-xl font-extrabold text-navy">5. Review and confirm</h3>
-          <p className="mt-1.5 text-sm text-muted">Review your enquiry before confirming. No payment is charged online today.</p>
-          <div className="mt-4">
-            <dl className="grid content-start gap-x-5 gap-y-1 sm:grid-cols-2">
-              {[
-                ["Course", course.title],
-                ["Student", form.student || "—"],
-                ["Guardian", form.guardian || "—"],
-                ["Mobile", form.phone || "—"],
-                ["Email", form.email || "—"],
-                ["Class", form.klass],
-                ["Target", form.target],
-                ["Mode", form.centre],
-                ["Batch preference", form.batch],
-                ["Contact via", form.contact],
-                ["Question", form.question || "—"],
-              ].map(([k, v]) => (
-                <div key={k} className="border-b border-border px-1 py-2.5">
-                  <dt className="text-xs font-bold uppercase tracking-wider text-muted">{k}</dt>
-                  <dd className="mt-0.5 break-words font-bold text-ink">{v}</dd>
-                </div>
-              ))}
+        <div className="mt-6">
+          <h3 className="font-display text-2xl font-extrabold text-navy">Review and confirm</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">Review your enquiry before confirming. No payment is charged online today.</p>
+          <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
+            {[
+              ["Course", course.title],
+              ["Student", form.student || "—"],
+              ["Guardian", form.guardian || "—"],
+              ["Mobile", form.phone || "—"],
+              ["Email", form.email || "—"],
+              ["Class", form.klass],
+              ["Target", form.target],
+              ["Mode", form.centre],
+              ["Batch preference", form.batch],
+              ["Contact via", form.contact],
+              ["Question", form.question || "—"],
+            ].map(([k, v]) => (
+              <div key={k} className="border-b border-border py-3">
+                <dt className="text-xs font-bold uppercase tracking-wider text-muted">{k}</dt>
+                <dd className="mt-0.5 break-words font-bold text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 border-t-2 border-navy pt-5">
+            <h4 className="font-display font-extrabold text-navy">Order summary</h4>
+            <dl className="mt-4 space-y-3 text-sm font-semibold">
+              <div className="flex justify-between gap-4"><dt className="min-w-0 text-muted">{course.title} (indicative fee)</dt><dd className="shrink-0 text-right text-ink">₹{course.fee.toLocaleString("en-IN")}/month</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-muted">Admission enquiry</dt><dd className="text-tealx">Free</dd></div>
+              <div className="flex justify-between gap-4 border-t border-border pt-3 font-display text-base font-extrabold text-navy"><dt>Due today</dt><dd>₹0</dd></div>
             </dl>
-            <div className="mt-4 rounded-2xl bg-mist p-4 ring-1 ring-border">
-              <h4 className="font-display font-extrabold text-navy">Order summary</h4>
-              <dl className="mt-4 space-y-3 text-sm font-semibold">
-                <div className="flex justify-between gap-4"><dt className="text-muted">{course.title} (indicative fee)</dt><dd className="text-right text-ink">₹{course.fee.toLocaleString("en-IN")}/month</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-muted">Admission enquiry</dt><dd className="text-tealx">Free</dd></div>
-                <div className="flex justify-between gap-4 border-t border-border pt-3 font-display text-base font-extrabold text-navy"><dt>Due today</dt><dd>₹0</dd></div>
-              </dl>
-              <fieldset className="mt-5">
-                <legend className="text-sm font-bold text-navy">How would you like to pay later?</legend>
-                <div className="mt-2.5 grid gap-2">
-                  {["UPI", "Card", "Cash at centre"].map((method) => (
-                    <label key={method} className={`flex min-h-[46px] cursor-pointer items-center gap-3 rounded-xl border px-3.5 text-sm font-bold transition ${form.payment === method ? "border-navy bg-white text-navy" : "border-border bg-white/70 text-muted hover:border-cyanx"}`}>
-                      <input type="radio" name="payment" value={method} checked={form.payment === method} onChange={set("payment")} className="h-4 w-4 accent-[#14337F]" />
-                      {method}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl bg-white p-3.5 text-sm font-semibold leading-relaxed text-ink ring-1 ring-border">
-                <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); if (error) setError(""); }} className="mt-1 h-4 w-4 shrink-0 accent-[#14337F]" />
-                I understand no payment is taken online now, and the fee will be confirmed by the centre.
-              </label>
-            </div>
+            <fieldset className="mt-7 min-w-0">
+              <legend className="float-left w-full text-sm font-bold text-navy">How would you like to pay later?</legend>
+              <div className="clear-both divide-y divide-border border-y border-border">
+                {["UPI", "Card", "Cash at centre"].map((method) => (
+                  <label key={method} className={`flex min-h-[52px] cursor-pointer items-center gap-3 px-3 text-sm font-bold transition focus-within:ring-2 focus-within:ring-inset focus-within:ring-cobalt/40 ${form.payment === method ? "bg-amberx/10 text-navy shadow-[inset_3px_0_0_#C9A227]" : "text-muted hover:bg-white/70"}`}>
+                    <input type="radio" name="payment" value={method} checked={form.payment === method} onChange={set("payment")} className="h-4 w-4 shrink-0 accent-[#14337F]" />
+                    {method}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className="mt-2 flex cursor-pointer items-start gap-3 border-b border-border py-4 text-sm font-semibold leading-relaxed text-ink">
+              <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); if (error) setError(""); }} className="mt-1 h-4 w-4 shrink-0 accent-[#14337F]" />
+              I understand no payment is taken online now, and the fee will be confirmed by the centre.
+            </label>
           </div>
         </div>
       )}
 
       {error && (
-        <p role="alert" className="mt-5 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-700 ring-1 ring-red-200">
+        <p role="alert" className="mt-6 border-l-[3px] border-red-600 bg-red-50/70 px-4 py-3 font-semibold text-red-700">
           {error}
         </p>
       )}
 
-      <div className="sticky bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-20 mt-5 flex flex-col-reverse gap-3 rounded-2xl bg-white p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.18)] ring-1 ring-border sm:flex-row lg:static lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0">
-        {step > 0 && (
-          <button onClick={() => { setError(""); setStep(step - 1); }} className="min-h-[52px] rounded-full px-6 font-display font-extrabold text-navy ring-2 ring-navy">
-            ← Back
+      <div className="sticky bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-20 mt-8 border-t border-border bg-mist/95 py-3 backdrop-blur lg:bottom-4">
+        <p className="truncate text-xs font-semibold text-muted" aria-live="polite">
+          {courseId ? <>Selected: <span className="font-bold text-navy">{course.title}</span></> : "Select a course to continue"}
+        </p>
+        <div className="mt-2 flex items-center gap-3">
+          {step > 0 && (
+            <button onClick={() => { setError(""); setStep(step - 1); }} className="min-h-[52px] shrink-0 px-2 font-display font-extrabold text-navy underline decoration-amberx decoration-2 underline-offset-4">
+              ← Back
+            </button>
+          )}
+          <button
+            onClick={next}
+            disabled={step === 0 && !courseId}
+            className="min-h-[52px] flex-1 rounded-full bg-amberx px-5 font-display font-extrabold text-navy transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
+          >
+            {step === 4 ? "Confirm admission enquiry · Pay ₹0" : "Continue →"}
           </button>
-        )}
-        <button onClick={next} className="min-h-[52px] flex-1 rounded-full bg-amberx font-display font-extrabold text-navy transition hover:brightness-110">
-          {step === 0 ? "Continue with this course →" : step === 4 ? "Confirm admission enquiry · Pay ₹0" : "Continue →"}
-        </button>
+        </div>
       </div>
-      <p className="mb-1 mt-3 text-center text-xs font-semibold text-muted">Enquiry only — no payment online today · Indicative fee & batch confirmed by centre</p>
+      <p className="mt-3 text-center text-xs font-semibold text-muted">Enquiry only — no payment online today · Indicative fee &amp; batch confirmed by centre</p>
     </div>
   );
 }
